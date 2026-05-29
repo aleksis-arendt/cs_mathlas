@@ -1,0 +1,48 @@
+@inject INavigationCatalog Navigation
+
+<header class="mathlas-nav" aria-label="Main navigation">
+    <NavLink class="mathlas-nav__brand" href="/" Match="NavLinkMatch.All">Mathlas</NavLink>
+
+    <nav class="mathlas-nav__links" aria-label="Primary">
+        <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+
+        <details class="mathlas-nav__dropdown">
+            <summary>Subjects</summary>
+            <div class="mathlas-nav__menu">
+                <a href="/#subjects">All subjects</a>
+                @foreach (var subject in Navigation.Subjects)
+                {
+                    <NavLink href="@subject.Href">@subject.Title</NavLink>
+                }
+            </div>
+        </details>
+    </nav>
+
+    <form class="mathlas-nav-search" action="/" method="get" role="search">
+        <span class="mathlas-nav-search__icon" aria-hidden="true"></span>
+        <input type="search" name="q" placeholder="Search topics..." aria-label="Search Mathlas" />
+    </form>
+
+    <NavLink class="mathlas-nav__login" href="/login">Login</NavLink>
+
+    <button class="mathlas-theme-toggle" type="button" aria-label="Toggle theme" onclick="window.mathlas.toggleTheme()">
+        <span class="mathlas-theme-toggle__icon-stack" aria-hidden="true">
+            <svg class="mathlas-theme-toggle__icon mathlas-theme-toggle__icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" />
+                <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                <path d="M3 12h1" />
+                <path d="M12 3v1" />
+                <path d="M20 12h1" />
+                <path d="M12 20v1" />
+                <path d="M5.6 5.6l.7 .7" />
+                <path d="M18.4 5.6l-.7 .7" />
+                <path d="M17.7 17.7l.7 .7" />
+                <path d="M6.3 17.7l-.7 .7" />
+            </svg>
+            <svg class="mathlas-theme-toggle__icon mathlas-theme-toggle__icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" />
+                <path d="M12 3c.132 0 .263 .003 .393 .008a7.5 7.5 0 0 0 7.92 10.097a9 9 0 1 1 -8.313 -10.105z" />
+            </svg>
+        </span>
+    </button>
+</header>

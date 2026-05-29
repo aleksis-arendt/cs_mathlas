@@ -1,0 +1,35 @@
+---
+title: Fatou lemma
+description: A placeholder Measure Theory note on lower semicontinuity of the integral.
+---
+
+# Fatou lemma
+
+Measure theory turns limiting arguments into precise statements about measurable functions and integrals.
+
+## Statement
+
+Let $(f_n)$ be a sequence of non-negative measurable functions on a measure space $(X,\mathcal{A},\mu)$. Then
+
+$$
+\int_X \liminf_{n\to\infty} f_n\,d\mu
+\le
+\liminf_{n\to\infty}\int_X f_n\,d\mu.
+$$
+
+## Why it matters
+
+Fatou lemma is a basic tool for passing to limits when equality is too much to ask. It is the first convergence theorem many arguments reach for before monotone convergence or dominated convergence applies.
+
+## Proof architecture
+
+1. Define $g_k=\inf_{n\ge k} f_n$.
+2. Notice that $(g_k)$ is increasing.
+3. Apply the monotone convergence theorem to $g_k$.
+4. Compare $\int g_k\,d\mu$ with $\inf_{n\ge k}\int f_n\,d\mu$.
+
+## Exercises
+
+1. Prove Fatou lemma from the monotone convergence theorem.
+2. Give an example where the inequality is strict.
+3. State the reverse Fatou lemma under a domination hypothesis.

@@ -1,0 +1,41 @@
+---
+title: Lax-Milgram lemma
+description: A placeholder Functional Analysis note on coercive bilinear forms.
+---
+
+# Lax-Milgram lemma
+
+Functional analysis studies infinite-dimensional vector spaces with topology, geometry, and duality.
+
+## Setting
+
+Let $V$ be a Hilbert space, let $a:V\times V\to\mathbb{R}$ be bilinear, bounded, and coercive, and let $F\in V^\ast$.
+
+The Lax-Milgram lemma solves the variational problem
+
+$$
+a(u,v)=F(v)\quad\forall v\in V.
+$$
+
+## Theorem
+
+If there are constants $M,\alpha>0$ such that
+
+$$
+|a(u,v)|\le M\|u\|\|v\|,\qquad a(u,u)\ge \alpha\|u\|^2,
+$$
+
+then there is a unique $u\in V$ satisfying the variational equation.
+
+## Proof architecture
+
+1. Represent the bilinear form by a bounded operator.
+2. Use coercivity to prove injectivity and closed range.
+3. Use Hilbert space geometry to prove surjectivity.
+4. Translate the operator equation back to the weak formulation.
+
+## Exercises
+
+1. Check the theorem when $V=\mathbb{R}^n$ and $a(u,v)=u^TAv$.
+2. Show why coercivity implies uniqueness.
+3. Find the weak form of a basic Dirichlet problem.

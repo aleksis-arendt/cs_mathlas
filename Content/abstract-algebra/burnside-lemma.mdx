@@ -1,0 +1,43 @@
+---
+title: Burnside lemma
+description: A placeholder Abstract Algebra note on counting orbits by fixed points.
+---
+
+# Burnside lemma
+
+Abstract algebra studies structure through operations, symmetries, and invariants.
+
+## Group actions
+
+Let a finite group $G$ act on a finite set $X$. The orbit of $x\in X$ is
+
+$$
+Gx=\{g\cdot x:g\in G\}.
+$$
+
+The fixed-point set of $g\in G$ is
+
+$$
+X^g=\{x\in X:g\cdot x=x\}.
+$$
+
+## Theorem
+
+The number of orbits is
+
+$$
+|X/G|=\frac{1}{|G|}\sum_{g\in G}|X^g|.
+$$
+
+## Proof architecture
+
+1. Count the set of pairs $(g,x)$ such that $g\cdot x=x$.
+2. Count first by group elements to get fixed points.
+3. Count first by elements of $X$ to get stabilizer sizes.
+4. Use orbit-stabilizer to convert stabilizer sizes into orbit counts.
+
+## Exercises
+
+1. Count binary necklaces of length $3$.
+2. Apply the lemma to color the vertices of a square with two colors.
+3. Prove the orbit-stabilizer theorem.

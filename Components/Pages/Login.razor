@@ -1,0 +1,108 @@
+@page "/login"
+@rendermode InteractiveServer
+
+<PageTitle>Login</PageTitle>
+
+<main class="mathlas-login-page">
+    <div class="mathlas-login-page__inner">
+        <section class="mathlas-auth" aria-label="Mathlas account">
+            <div class="mathlas-auth__copy">
+                <p class="mathlas-auth__eyebrow">Account access</p>
+                <h2>@(IsRegisterMode ? "Create your account" : "Sign in to Mathlas")</h2>
+                <p>Use email/password now, or prepare OAuth sign-in for Google, GitHub, and Facebook later.</p>
+            </div>
+
+            @if (_user is not null)
+            {
+                <div class="mathlas-auth__status">
+                    <span class="mathlas-auth__avatar" aria-hidden="true">@_user.DisplayName[..1]</span>
+                    <div>
+                        <strong>@_user.DisplayName</strong>
+                        <span>@_user.Email</span>
+                    </div>
+                    <span class="mathlas-auth__role">Admin</span>
+                    <button class="mathlas-auth__button mathlas-auth__button--ghost" type="button" @onclick="Logout">Log out</button>
+                </div>
+            }
+            else
+            {
+                <EditForm Model="this" OnSubmit="Submit" class="mathlas-auth__form">
+                    <div class="mathlas-auth__tabs" role="tablist" aria-label="Authentication mode">
+                        <button type="button" class="@(!IsRegisterMode ? "is-active" : null)" role="tab" @onclick="() => SwitchMode(false)">Login</button>
+                        <button type="button" class="@(IsRegisterMode ? "is-active" : null)" role="tab" @onclick="() => SwitchMode(true)">Register</button>
+                    </div>
+
+                    <label>
+                        <span>Email</span>
+                        <InputText @bind-Value="Email" type="email" autocomplete="email" required />
+                    </label>
+
+                    @if (IsRegisterMode)
+                    {
+                        <label>
+                            <span>Display name</span>
+                            <InputText @bind-Value="DisplayName" type="text" autocomplete="name" required />
+                        </label>
+                    }
+
+                    <label>
+                        <span>Password</span>
+                        <InputText @bind-Value="Password" type="password" autocomplete="current-password" required />
+                    </label>
+
+                    <div class="mathlas-auth__social" aria-label="Social sign-in options">
+                        <button type="button" @onclick="@(() => ShowSocialNotice("Google"))">Google</button>
+                        <button type="button" @onclick="@(() => ShowSocialNotice("GitHub"))">GitHub</button>
+                        <button type="button" @onclick="@(() => ShowSocialNotice("Facebook"))">Facebook</button>
+                    </div>
+
+                    <button class="mathlas-auth__button" type="submit">@(IsRegisterMode ? "Register" : "Log in")</button>
+
+                    @if (!string.IsNullOrWhiteSpace(_notice))
+                    {
+                        <p class="mathlas-auth__notice">@_notice</p>
+                    }
+                </EditForm>
+            }
+        </section>
+    </div>
+</main>
+
+@code {
+    private AuthUser? _user;
+    private string? _notice;
+
+    public bool IsRegisterMode { get; set; }
+
+    public string Email { get; set; } = "admin@mathlas.local";
+
+    public string DisplayName { get; set; } = "Mathlas Reader";
+
+    public string Password { get; set; } = "Admin123!";
+
+    private void Submit()
+    {
+        _notice = null;
+        _user = new AuthUser(Email, IsRegisterMode ? DisplayName : "Mathlas Admin");
+    }
+
+    private void Logout() => _user = null;
+
+    private void SwitchMode(bool isRegisterMode)
+    {
+        IsRegisterMode = isRegisterMode;
+        _notice = null;
+        if (isRegisterMode && Email == "admin@mathlas.local")
+        {
+            Email = string.Empty;
+            Password = string.Empty;
+        }
+    }
+
+    private void ShowSocialNotice(string provider)
+    {
+        _notice = $"{provider} sign-in needs OAuth provider keys in the API first.";
+    }
+
+    private sealed record AuthUser(string Email, string DisplayName);
+}

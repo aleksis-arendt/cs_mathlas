@@ -1,0 +1,58 @@
+@page "/{*Slug}"
+@inject IContentRepository ContentRepository
+@inject INavigationCatalog Navigation
+@inject NavigationManager NavigationManager
+
+@if (_doc is null)
+{
+    <PageTitle>Page not found</PageTitle>
+    <main class="mathlas-doc-empty">
+        <h1>Page not found</h1>
+        <a href="/">Back to Mathlas</a>
+    </main>
+}
+else
+{
+    <PageTitle>@_doc.Title</PageTitle>
+
+    <main class="mathlas-doc-shell">
+        <aside class="mathlas-sidebar" aria-label="Documentation navigation">
+            @foreach (var group in Navigation.NavGroups)
+            {
+                <div class="mathlas-sidebar__group">
+                    <h2>@group.Label</h2>
+                    @foreach (var item in group.Items)
+                    {
+                        <NavLink href="@item.Path" class="@(item.Path == _doc.Path ? "is-active" : null)">@item.Label</NavLink>
+                    }
+                </div>
+            }
+        </aside>
+
+        <article class="mathlas-doc">
+            <div class="mathlas-doc__header">
+                <p class="mathlas-section-kicker">Mathlas note</p>
+                <h1>@_doc.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(_doc.Description))
+                {
+                    <p>@_doc.Description</p>
+                }
+            </div>
+
+            <div class="mathlas-doc__content">@((MarkupString)_doc.Html)</div>
+        </article>
+    </main>
+}
+
+@code {
+    [Parameter]
+    public string? Slug { get; set; }
+
+    private DocPage? _doc;
+
+    protected override void OnParametersSet()
+    {
+        var relative = string.IsNullOrWhiteSpace(Slug) ? "/" : $"/{Slug.TrimEnd('/')}/";
+        _doc = ContentRepository.GetByPath(relative);
+    }
+}

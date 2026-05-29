@@ -1,0 +1,19 @@
+@inject INavigationCatalog Navigation
+
+<section id="subjects" class="mathlas-subjects">
+    <div class="mathlas-subject-grid" aria-label="Mathlas subjects">
+        @for (var index = 0; index < Navigation.Subjects.Count; index++)
+        {
+            var subject = Navigation.Subjects[index];
+            <a class="mathlas-subject-card mathlas-subject-card--@(index + 1)" style="@($"--subject-color: {subject.Color}")" href="@subject.Href">
+                <div class="mathlas-subject-card__visual" aria-hidden="true">
+                    <span class="mathlas-math-code mathlas-subject-card__formula">@subject.Formula</span>
+                </div>
+                <div class="mathlas-subject-card__content">
+                    <h3>@subject.Title</h3>
+                    <p>@subject.Text</p>
+                </div>
+            </a>
+        }
+    </div>
+</section>

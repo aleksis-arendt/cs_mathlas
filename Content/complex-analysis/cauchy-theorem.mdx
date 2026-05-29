@@ -1,0 +1,33 @@
+---
+title: Cauchy theorem
+description: A placeholder Complex Analysis note on contour integrals of holomorphic functions.
+---
+
+# Cauchy theorem
+
+Complex analysis studies functions whose differentiability forces strong geometric and analytic behavior.
+
+## Statement
+
+Let $\Omega\subset\mathbb{C}$ be a simply connected domain and let $f:\Omega\to\mathbb{C}$ be holomorphic. For every closed contour $\gamma$ in $\Omega$,
+
+$$
+\int_\gamma f(z)\,dz=0.
+$$
+
+## Consequence
+
+The integral of a holomorphic function depends only on endpoints, so local complex differentiability creates global path independence.
+
+## Proof architecture
+
+1. Prove the theorem for triangles or rectangles.
+2. Approximate general contours by simple pieces.
+3. Use holomorphicity to control error terms.
+4. Conclude path independence on simply connected domains.
+
+## Exercises
+
+1. Compute $\int_{|z|=1} z^2\,dz$.
+2. Explain why $\int_{|z|=1} 1/z\,dz$ does not contradict Cauchy theorem.
+3. State Cauchy's integral formula.

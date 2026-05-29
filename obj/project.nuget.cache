@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "QfyWarvfdT0=",
+  "success": true,
+  "projectFilePath": "D:\\Pure Math\\03 - Projects\\Blazor\\MathlasCSharp\\MathlasCSharp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\WIN10\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.8\\microsoft.aspnetcore.app.internal.assets.10.0.8.nupkg.sha512"
+  ],
+  "logs": []
+}
